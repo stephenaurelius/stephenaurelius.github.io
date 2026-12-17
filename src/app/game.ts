@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, inject, signal } from '@angular/core';
 import { scrollToEl } from './scroll';
 
-interface Puff { x: number; y: number; vx: number; vy: number; t: number; life: number; r: number }
+interface Puff { x: number; y: number; vx: number; vy: number; t: number; life: number; r: number; a: number }
 
 const GATES = [
   { id: 'about', label: 'About', icon: '👤' },
@@ -67,7 +67,7 @@ const MAX_SPEED = 560;
                 <use href="#s-body" class="fur" />
                 <g clip-path="url(#c-body)" class="white"><ellipse cx="128" cy="157" rx="40" ry="11" /><ellipse cx="170" cy="122" rx="22" ry="34" /></g>
                 <use href="#s-body" class="ol" /></g>
-              <g>
+              <g transform="translate(-4 4) translate(170 112) scale(.84) translate(-170 -112)"><g>
                 <path d="M144 100 Q170 116 196 100 L196 109 Q170 125 144 109 Z" fill="#E5484D" stroke="#5A3420" stroke-width="2.5" stroke-linejoin="round" />
                 <circle cx="170" cy="124" r="5.5" fill="#FFC93C" stroke="#5A3420" stroke-width="2.2" />
                 <circle cx="168.5" cy="122.5" r="1.4" fill="#FFF3C4" />
@@ -92,7 +92,7 @@ const MAX_SPEED = 560;
                 </g>
                 <path d="M163.5 87 Q170 84 176.5 87 Q175 93.5 170 94 Q165 93.5 163.5 87 Z" fill="#2B1A12" />
                 <ellipse cx="167.5" cy="87.5" rx="2" ry="1" fill="#fff" opacity="0.7" />
-              </g>
+              </g></g>
             </g>
           </svg>
         </div>
@@ -131,6 +131,7 @@ export class Game implements AfterViewInit, OnDestroy {
   private keys = new Set<string>();
   private puffs: Puff[] = [];
   private puffT = 0;
+  private stepSide = 1;
   private armed = true;
   private dwell = 0; private dwellId = '';
   private hover: HTMLElement | null = null;
@@ -300,17 +301,18 @@ export class Game implements AfterViewInit, OnDestroy {
     if (Math.abs(this.vx) > 25) this.face = Math.sign(this.vx);
     if (sp > 130) {
       this.puffT += dt;
-      if (this.puffT > 0.05) {
+      if (this.puffT > 0.17) {
         this.puffT = 0;
+        this.stepSide = -this.stepSide;
+        const ang = Math.atan2(this.vy, this.vx);
         this.puffs.push({
-          x: this.x - this.face * 46, y: this.y + 48, vx: -this.face * 30 + (Math.random() - 0.5) * 30,
-          vy: -14 + (Math.random() - 0.5) * 14, t: 0, life: 0.5 + Math.random() * 0.3, r: 3 + Math.random() * 3,
+          x: this.x - this.vx * 0.04 - Math.sin(ang) * 6 * this.stepSide, y: this.y + 48 + Math.cos(ang) * 6 * this.stepSide,
+          vx: 0, vy: 0, t: 0, life: 1.6, r: 1, a: ang,
         });
       }
-    }
-    if (this.mouse || this.mode === 'keys') document.querySelector('.hint')?.classList.add('fade');
+    }    if (this.mouse || this.mode === 'keys') document.querySelector('.hint')?.classList.add('fade');
 
-    const under = document.elementFromPoint(this.x + this.face * 40, this.y - 40)?.closest(CLICKABLE) as HTMLElement | null;
+    const under = document.elementFromPoint(this.x + this.face * 32, this.y - 32)?.closest(CLICKABLE) as HTMLElement | null;
     this.setHover(under);
   }
 
@@ -339,7 +341,7 @@ export class Game implements AfterViewInit, OnDestroy {
 
     const hop = -Math.abs(Math.sin(this.phase)) * 7 * spN + Math.sin(now / 380) * 0.8;
     const tilt = Math.max(-14, Math.min(14, (this.vy / MAX_SPEED) * 16)) * this.face - (barking ? 6 : 0);
-    this.dogRef.nativeElement.style.transform = `translate(${this.x - 76}px, ${this.y - 104 + hop}px)`;
+    this.dogRef.nativeElement.style.transform = `translate(${this.x - 61}px, ${this.y - 83 + hop}px)`;
     this.flipRef.nativeElement.style.transform = `rotate(${tilt + Math.sin(this.phase * 2) * 2 * spN}deg) scaleX(${this.face})`;
 
     const wag = Math.sin(this.tailPhase) * (excited || barking ? 34 : 24) - spN * 12;
@@ -372,15 +374,16 @@ export class Game implements AfterViewInit, OnDestroy {
     for (const q of this.puffs) {
       q.x += q.vx * dt; q.y += q.vy * dt;
       const k = q.t / q.life;
-      const r = q.r + k * 10;
-      const g = c.createRadialGradient(q.x, q.y, 0, q.x, q.y, r);
-      g.addColorStop(0, `rgba(47,107,255,${0.28 * (1 - k)})`);
-      g.addColorStop(1, 'rgba(47,107,255,0)');
-      c.fillStyle = g;
-      c.beginPath(); c.arc(q.x, q.y, r, 0, Math.PI * 2); c.fill();
+      c.save();
+      c.translate(q.x, q.y); c.rotate(q.a);
+      c.fillStyle = `rgba(90,52,32,${0.38 * (1 - k)})`;
+      c.beginPath(); c.ellipse(-1, 0, 3.6, 4.2, 0, 0, Math.PI * 2); c.fill();
+      for (const [tx, ty] of [[4.5, -4.2], [6.5, -1.4], [6.5, 1.4], [4.5, 4.2]]) {
+        c.beginPath(); c.ellipse(tx, ty, 1.7, 1.9, 0, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
     }
   }
-
   private setHoverNoop() { /* placeholder to keep structure simple */ }
 
   private updateGates(dt: number) {

@@ -142,14 +142,14 @@ dialog .row{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 .game-root{position:fixed;inset:0;pointer-events:none;z-index:150}
 .game-root.off{display:none}
 .fx{position:absolute;inset:0;width:100%;height:100%}
-.dog{position:absolute;left:0;top:0;width:160px;height:160px;will-change:transform}
-.dog-flip{width:100%;height:100%;transform-origin:76px 104px}
+.dog{position:absolute;left:0;top:0;width:128px;height:128px;will-change:transform}
+.dog-flip{width:100%;height:100%;transform-origin:61px 83px}
 .dog-flip.pop{animation:dogpop .6s ease}
 .dog svg{width:100%;height:100%;overflow:visible}
 .dog .ol{fill:none;stroke:#5A3420;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .dog .fur{fill:#E8963E}.dog .fur-dark{fill:#C97A2E}.dog .white{fill:#FFFDF7}.dog .white-dark{fill:#E9E1D3}.dog .pink{fill:#F7A8B0}
 .dog .part{transform-box:view-box}
-.dog .mouthO{opacity:0}.dog .mouthO,.dog .mouthC{transition:opacity .12s}.bark{position:absolute;left:118px;top:-6px;white-space:nowrap;padding:4px 12px;border-radius:999px;background:var(--text);color:#fff;font-weight:700;font-size:.74rem;opacity:0;transform:scale(.5) rotate(-6deg);transition:.18s;box-shadow:var(--shadow)}
+.dog .mouthO{opacity:0}.dog .mouthO,.dog .mouthC{transition:opacity .12s}.bark{position:absolute;left:94px;top:-8px;white-space:nowrap;padding:4px 12px;border-radius:999px;background:var(--text);color:#fff;font-weight:700;font-size:.74rem;opacity:0;transform:scale(.5) rotate(-6deg);transition:.18s;box-shadow:var(--shadow)}
 .bark.on{opacity:1;transform:scale(1.1) rotate(-6deg)}
 .gate-col{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:151;display:flex;flex-direction:column;gap:14px}
 .gate{--p:0;position:relative;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;color:var(--text);font-size:1.1rem;box-shadow:var(--shadow);
