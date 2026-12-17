@@ -51,7 +51,7 @@ h2{font-size:clamp(1.2rem,3vw,1.9rem);font-weight:500;margin:14px 0;color:var(--
 .scroll-hint{position:absolute;bottom:30px;left:5vw;color:var(--muted);animation:float 2s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(8px)}}
 
-.section-title{font-size:2rem;margin-bottom:40px;display:flex;align-items:center;gap:14px;letter-spacing:-.02em}
+.section-title{font-size:2rem;margin-bottom:22px;display:flex;align-items:center;gap:14px;letter-spacing:-.02em}
 .section-title .mono{color:var(--a);font-size:1rem}
 .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
@@ -208,3 +208,6 @@ nav a.admin-link:hover{border-color:var(--a)}
   .filters button{white-space:nowrap}
 }
 html,body{overflow-x:hidden}@media(max-width:800px){.carousel{padding-bottom:70px}.side-arrow{top:auto;bottom:0;transform:none}.side-arrow.prev{left:calc(50% - 90px)}.side-arrow.next{right:calc(50% - 90px)}.pager{margin-top:-42px;position:relative;padding-bottom:20px}.filters{scrollbar-width:none}.filters::-webkit-scrollbar{display:none}}
+
+.filters{margin-bottom:32px}
+@media(max-width:800px){.filters{margin-bottom:24px;padding-bottom:8px}}
