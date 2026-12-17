@@ -28,31 +28,71 @@ const MAX_SPEED = 560;
       <canvas #fx class="fx"></canvas>
       <div class="dog" #dog>
         <div class="dog-flip" #flip>
-          <svg viewBox="0 -10 150 110" aria-hidden="true">
-            <ellipse cx="62" cy="91" rx="44" ry="4" fill="rgba(15,23,42,.12)" />
-            <g class="lfB"><rect class="o" x="39.5" y="64" width="9" height="24" rx="4.5" fill="#e8943a" /><ellipse class="o" cx="44" cy="87" rx="6.5" ry="3.8" fill="#fff" /></g>
-            <g class="lfF"><rect class="o" x="79.5" y="64" width="9" height="24" rx="4.5" fill="#e8943a" /><ellipse class="o" cx="84" cy="87" rx="6.5" ry="3.8" fill="#fff" /></g>
-            <g class="tail"><ellipse class="o" cx="18" cy="46" rx="14" ry="12" fill="#f7a64c" /><circle cx="14" cy="47" r="8" fill="#fff" /></g>
-            <ellipse class="o" cx="60" cy="56" rx="37" ry="19" fill="#f7a64c" />
-            <path d="M34 62 Q60 80 90 64 Q70 76 34 62 Z" fill="#fff" />
-            <ellipse cx="62" cy="68" rx="24" ry="6" fill="#fff" />
-            <path d="M32 46 Q52 38 74 46" stroke="#e08a2c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5" />
-            <g class="lnB"><rect class="o" x="31.5" y="64" width="9" height="24" rx="4.5" fill="#f7a64c" /><ellipse class="o" cx="36" cy="87" rx="6.5" ry="3.8" fill="#fff" /></g>
-            <g class="lnF"><rect class="o" x="71.5" y="64" width="9" height="24" rx="4.5" fill="#f7a64c" /><ellipse class="o" cx="76" cy="87" rx="6.5" ry="3.8" fill="#fff" /></g>
-            <g class="head">
-              <g class="earA"><path class="o" d="M88 28 Q78 4 90 -7 Q106 2 112 22 Z" fill="#f7a64c" /><path d="M92 22 Q88 8 92 0 Q102 6 105 20 Z" fill="#fbc4ae" /></g>
-              <g class="earB"><path class="o" d="M104 20 Q112 -4 125 -11 Q136 0 128 26 Z" fill="#f7a64c" /><path d="M110 18 Q116 2 123 -5 Q128 6 125 20 Z" fill="#fbc4ae" /></g>
-              <ellipse class="o" cx="106" cy="38" rx="26" ry="21" fill="#f7a64c" />
-              <ellipse cx="112" cy="49" rx="19" ry="10.5" fill="#fff" />
-              <path d="M103 19 Q109 25 113 19 Q114 36 119 46 L102 46 Q102 32 103 19 Z" fill="#fff" />
-              <path d="M94 56 Q104 64 116 56" stroke="#2f6bff" stroke-width="5" fill="none" stroke-linecap="round" />
-              <circle cx="104" cy="63" r="3.8" fill="#00c2ff" stroke="#fff" stroke-width="1.2" />
-              <ellipse cx="100" cy="46" rx="4.5" ry="2.6" fill="#ff9db8" opacity=".6" />
-              <g class="eyeA"><circle cx="109" cy="36" r="5.4" fill="#3b1f1f" /><circle class="pupA" cx="109" cy="36" r="3.9" fill="#150a0c" /><circle class="glintA" cx="110.6" cy="34.3" r="1.7" fill="#fff" /></g>
-              <g class="eyeB"><circle cx="124" cy="36" r="5.2" fill="#3b1f1f" /><circle class="pupB" cx="124" cy="36" r="3.8" fill="#150a0c" /><circle class="glintB" cx="125.5" cy="34.4" r="1.6" fill="#fff" /></g>
-              <ellipse cx="130" cy="43" rx="4.6" ry="3.4" fill="#5a2a2a" /><ellipse cx="129" cy="41.8" rx="1.5" ry=".9" fill="#fff" opacity=".8" />
-              <path class="mouthC" d="M119 49 Q124 54 130 47 M130 47 Q135 53 138 47" stroke="#6b3030" stroke-width="1.8" fill="none" stroke-linecap="round" />
-              <g class="mouthO"><path d="M119 48 Q126 64 136 47 Z" fill="#8a2c44" stroke="#6b3030" stroke-width="1.6" stroke-linejoin="round" /><g class="tongue"><ellipse cx="127.5" cy="56" rx="4.8" ry="5.4" fill="#ff7aa2" /><path d="M127.5 51 V59" stroke="#e85a85" stroke-width="1" /></g></g>
+          <svg viewBox="0 0 180 180" aria-hidden="true">
+            <defs>
+              <path id="s-body" d="M96 102 C112 93 146 92 162 100 C177 110 177 138 164 147 C148 156 112 157 96 150 C80 143 79 110 96 102 Z" />
+              <path id="s-head" d="M170 46 C196 46 207 64 206 82 C205 101 190 111 170 111 C150 111 135 101 134 82 C133 64 144 46 170 46 Z" />
+              <path id="s-earL" d="M144 70 C136 54 134 36 140 20 C150 24 164 38 170 54 Z" />
+              <path id="s-earR" d="M170 54 C176 38 190 24 200 20 C206 36 204 54 196 70 Z" />
+              <path id="s-tail" d="M90 112 C76 110 64 100 63 88 C57 84 59 74 66 74 C65 65 75 62 80 67 C84 60 95 64 93 73 C99 80 98 96 95 108 Z" />
+              <path id="s-legF" d="M145 136 L145 171 C145 181 167 181 167 171 L167 136 Z" />
+              <path id="s-legB" d="M92 130 C88 148 90 166 95 173 C100 180 116 180 116 171 L114 138 Z" />
+              <clipPath id="c-body"><use href="#s-body" /></clipPath>
+              <clipPath id="c-head"><use href="#s-head" /></clipPath>
+              <clipPath id="c-tail"><use href="#s-tail" /></clipPath>
+              <clipPath id="c-legF"><use href="#s-legF" /></clipPath>
+              <clipPath id="c-legB"><use href="#s-legB" /></clipPath>
+              <clipPath id="c-mouth"><path d="M161 96 Q170 98 179 96 Q179 108 170 109 Q161 108 161 96 Z" /></clipPath>
+              <g id="eye-open-shape">
+                <ellipse rx="5.2" ry="6.2" fill="#2B1A12" />
+                <circle cx="-1.6" cy="-2.3" r="2" fill="#fff" />
+                <circle cx="1.8" cy="2" r="0.9" fill="#fff" />
+              </g>
+            </defs>
+            <g transform="translate(-42 -8)">
+              <ellipse cx="130" cy="182" rx="50" ry="5" fill="rgba(15,23,42,.13)" />
+              <g class="lfB part" style="transform-origin:117px 131px"><g transform="translate(14 -3)">
+                <use href="#s-legB" class="fur-dark" /><ellipse cx="105" cy="176" rx="14" ry="8" class="white-dark" clip-path="url(#c-legB)" /><use href="#s-legB" class="ol" /></g></g>
+              <g class="lfF part" style="transform-origin:142px 133px"><g transform="translate(-14 -3)">
+                <use href="#s-legF" class="fur-dark" /><rect x="140" y="163" width="32" height="20" class="white-dark" clip-path="url(#c-legF)" /><use href="#s-legF" class="ol" /></g></g>
+              <g class="lnB part" style="transform-origin:103px 134px">
+                <use href="#s-legB" class="fur" /><ellipse cx="105" cy="176" rx="14" ry="8" class="white" clip-path="url(#c-legB)" />
+                <path d="M102 172 v5 M109 172 v5" stroke="#C9B9A2" stroke-width="1.6" stroke-linecap="round" /><use href="#s-legB" class="ol" /></g>
+              <g class="lnF part" style="transform-origin:156px 136px">
+                <use href="#s-legF" class="fur" /><rect x="140" y="163" width="32" height="20" class="white" clip-path="url(#c-legF)" />
+                <path d="M152 173 v5 M159 173 v5" stroke="#C9B9A2" stroke-width="1.6" stroke-linecap="round" /><use href="#s-legF" class="ol" /></g>
+              <g class="tail part" style="transform-origin:92px 110px">
+                <use href="#s-tail" class="fur" /><g clip-path="url(#c-tail)" class="white"><circle cx="70" cy="72" r="13" /></g><use href="#s-tail" class="ol" /></g>
+              <g class="part" style="transform-origin:128px 125px">
+                <use href="#s-body" class="fur" />
+                <g clip-path="url(#c-body)" class="white"><ellipse cx="128" cy="157" rx="40" ry="11" /><ellipse cx="170" cy="122" rx="22" ry="34" /></g>
+                <use href="#s-body" class="ol" /></g>
+              <g>
+                <path d="M144 100 Q170 116 196 100 L196 109 Q170 125 144 109 Z" fill="#E5484D" stroke="#5A3420" stroke-width="2.5" stroke-linejoin="round" />
+                <circle cx="170" cy="124" r="5.5" fill="#FFC93C" stroke="#5A3420" stroke-width="2.2" />
+                <circle cx="168.5" cy="122.5" r="1.4" fill="#FFF3C4" />
+              </g>
+              <g class="head part" style="transform-origin:170px 104px">
+                <g class="earA part" style="transform-origin:156px 62px">
+                  <use href="#s-earL" class="fur-dark" /><path d="M146 60 C141 48 141 36 143 28 C150 33 158 42 162 52 Z" class="pink" /><use href="#s-earL" class="ol" /></g>
+                <g class="earB part" style="transform-origin:184px 62px">
+                  <use href="#s-earR" class="fur" /><path d="M178 52 C182 42 190 33 197 28 C199 36 199 48 194 60 Z" class="pink" /><use href="#s-earR" class="ol" /></g>
+                <use href="#s-head" class="fur" />
+                <path class="white" clip-path="url(#c-head)" d="M165 44 L175 44 L179 72 C193 76 206 90 204 112 L136 112 C134 90 147 76 161 72 Z" />
+                <ellipse cx="148" cy="92" rx="6" ry="3.5" fill="#F59A9A" opacity="0.75" />
+                <ellipse cx="192" cy="92" rx="6" ry="3.5" fill="#F59A9A" opacity="0.75" />
+                <use href="#s-head" class="ol" />
+                <use class="eyeA part" href="#eye-open-shape" x="156" y="79" style="transform-origin:156px 79px" />
+                <use class="eyeB part" href="#eye-open-shape" x="184" y="79" style="transform-origin:184px 79px" />
+                <path class="mouthC" d="M170 93 v2.5 M163 95 Q166.5 100 170 95.5 Q173.5 100 177 95" fill="none" stroke="#5A3420" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="mouthO">
+                  <path d="M161 96 Q170 98 179 96 Q179 108 170 109 Q161 108 161 96 Z" fill="#7A2E2E" />
+                  <g class="tongue part" style="transform-origin:170px 98px"><ellipse cx="170" cy="108" rx="7" ry="5.5" fill="#F48A9B" clip-path="url(#c-mouth)" /><path d="M170 103.5 v4" stroke="#D96A7E" stroke-width="1.2" stroke-linecap="round" clip-path="url(#c-mouth)" /></g>
+                  <path d="M161 96 Q170 98 179 96 Q179 108 170 109 Q161 108 161 96 Z" fill="none" stroke="#5A3420" stroke-width="2.2" stroke-linejoin="round" />
+                </g>
+                <path d="M163.5 87 Q170 84 176.5 87 Q175 93.5 170 94 Q165 93.5 163.5 87 Z" fill="#2B1A12" />
+                <ellipse cx="167.5" cy="87.5" rx="2" ry="1" fill="#fff" opacity="0.7" />
+              </g>
             </g>
           </svg>
         </div>
@@ -102,7 +142,7 @@ export class Game implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit() {
     const root = this.dogRef.nativeElement;
-    const names = ['lfB', 'lfF', 'lnB', 'lnF', 'tail', 'head', 'earA', 'earB', 'eyeA', 'eyeB', 'pupA', 'pupB', 'glintA', 'glintB', 'mouthC', 'mouthO', 'tongue'];
+    const names = ['lfB', 'lfF', 'lnB', 'lnF', 'tail', 'head', 'earA', 'earB', 'eyeA', 'eyeB', 'mouthC', 'mouthO', 'tongue'];
     this.p = Object.fromEntries(names.map((n) => [n, root.querySelector<HTMLElement>('.' + n)!]));
 
     const wide = matchMedia('(pointer: fine)').matches && innerWidth >= 820;
@@ -249,9 +289,9 @@ export class Game implements AfterViewInit, OnDestroy {
     const sp = Math.hypot(this.vx, this.vy);
     if (sp > MAX_SPEED) { this.vx *= MAX_SPEED / sp; this.vy *= MAX_SPEED / sp; }
     this.x = Math.min(innerWidth - 60, Math.max(60, this.x + this.vx * dt));
-    this.y = Math.min(innerHeight - 50, Math.max(60, this.y + this.vy * dt));
+    this.y = Math.min(innerHeight - 60, Math.max(100, this.y + this.vy * dt));
     if (this.x <= 60 || this.x >= innerWidth - 60) this.vx = 0;
-    if (this.y <= 60 || this.y >= innerHeight - 50) this.vy = 0;
+    if (this.y <= 100 || this.y >= innerHeight - 60) this.vy = 0;
 
     // Running toward the top/bottom edge scrolls the page like a camera following the dog.
     if (this.y > innerHeight - 150 && this.vy > 80) window.scrollTo({ top: scrollY + this.vy * dt * 1.1, behavior: 'instant' });
@@ -263,14 +303,14 @@ export class Game implements AfterViewInit, OnDestroy {
       if (this.puffT > 0.05) {
         this.puffT = 0;
         this.puffs.push({
-          x: this.x - this.face * 38, y: this.y + 30, vx: -this.face * 30 + (Math.random() - 0.5) * 30,
+          x: this.x - this.face * 46, y: this.y + 48, vx: -this.face * 30 + (Math.random() - 0.5) * 30,
           vy: -14 + (Math.random() - 0.5) * 14, t: 0, life: 0.5 + Math.random() * 0.3, r: 3 + Math.random() * 3,
         });
       }
     }
     if (this.mouse || this.mode === 'keys') document.querySelector('.hint')?.classList.add('fade');
 
-    const under = document.elementFromPoint(this.x + this.face * 48, this.y - 18)?.closest(CLICKABLE) as HTMLElement | null;
+    const under = document.elementFromPoint(this.x + this.face * 40, this.y - 40)?.closest(CLICKABLE) as HTMLElement | null;
     this.setHover(under);
   }
 
@@ -290,7 +330,7 @@ export class Game implements AfterViewInit, OnDestroy {
     this.phase += dt * (7 + spN * 13) * (moving ? 1 : 0);
     this.tailPhase += dt * (excited || barking ? 30 : moving ? 20 : 12);
 
-    const amp = 46 * Math.min(1, spN * 2.4);
+    const amp = 36 * Math.min(1, spN * 2.4);
     const sin = Math.sin(this.phase);
     p['lnF'].style.transform = `rotate(${sin * amp}deg)`;
     p['lfF'].style.transform = `rotate(${Math.sin(this.phase + 0.6) * amp}deg)`;
@@ -299,7 +339,7 @@ export class Game implements AfterViewInit, OnDestroy {
 
     const hop = -Math.abs(Math.sin(this.phase)) * 7 * spN + Math.sin(now / 380) * 0.8;
     const tilt = Math.max(-14, Math.min(14, (this.vy / MAX_SPEED) * 16)) * this.face - (barking ? 6 : 0);
-    this.dogRef.nativeElement.style.transform = `translate(${this.x - 60}px, ${this.y - 76 + hop}px)`;
+    this.dogRef.nativeElement.style.transform = `translate(${this.x - 76}px, ${this.y - 104 + hop}px)`;
     this.flipRef.nativeElement.style.transform = `rotate(${tilt + Math.sin(this.phase * 2) * 2 * spN}deg) scaleX(${this.face})`;
 
     const wag = Math.sin(this.tailPhase) * (excited || barking ? 34 : 24) - spN * 12;
@@ -314,15 +354,11 @@ export class Game implements AfterViewInit, OnDestroy {
     const tgt = this.mouse && this.mode === 'mouse' ? this.mouse : null;
     const dx = tgt ? tgt.x - this.x : this.vx, dy = tgt ? tgt.y - this.y : this.vy;
     const dl = Math.hypot(dx, dy);
-    if (dl > 8) { lx = (dx / dl) * this.face * 2.1; ly = (dy / dl) * 2.1; }
-    for (const s of ['A', 'B']) {
-      p['pup' + s].style.transform = `translate(${lx}px, ${ly}px)`;
-      p['glint' + s].style.transform = `translate(${lx * 0.6}px, ${ly * 0.6}px)`;
-    }
+    if (dl > 8) { lx = (dx / dl) * this.face * 2.4; ly = (dy / dl) * 2.4; }
     if (now > this.nextBlink) { this.blinkUntil = now + 130; this.nextBlink = now + 1800 + Math.random() * 3200; }
     const eyeY = barking ? 0.45 : now < this.blinkUntil ? 0.08 : excited ? 1.15 : 1;
-    p['eyeA'].style.transform = `scaleY(${eyeY})`;
-    p['eyeB'].style.transform = `scaleY(${eyeY})`;
+    p['eyeA'].style.transform = `translate(${lx}px, ${ly}px) scaleY(${eyeY})`;
+    p['eyeB'].style.transform = `translate(${lx}px, ${ly}px) scaleY(${eyeY})`;
 
     const open = barking || excited || spN > 0.25;
     p['mouthO'].style.opacity = open ? '1' : '0';

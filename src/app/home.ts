@@ -89,11 +89,11 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
         <h3 class="section-title" appReveal><span class="mono">04.</span> Projects</h3>
         <div class="filters">
           @for (c of categories(); track c) {
-            <button [class.on]="c === filter()" (click)="filter.set(c)">{{ c }}</button>
+            <button [class.on]="c === filter()" (click)="filter.set(c); page.set(0)">{{ c }}</button>
           }
         </div>
         <div class="grid">
-          @for (pr of shown(); track pr.title + $index) {
+          @for (pr of pageItems(); track pr.title + $index) {
             <article class="card" appReveal appTilt (click)="open.set(pr)" tabindex="0" (keydown.enter)="open.set(pr)">
               <div class="thumb" [style.background-image]="pr.images[0] ? 'url(' + pr.images[0] + ')' : null">
                 @if (!pr.images[0]) { {{ pr.title.slice(0, 2).toUpperCase() }} }
@@ -108,6 +108,13 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
             </article>
           }
         </div>
+        @if (pages() > 1) {
+          <div class="pager">
+            <button class="nav-btn-sq" type="button" (click)="go(-1)" [disabled]="curPage() === 0" aria-label="Previous projects">&larr;</button>
+            <span class="mono">{{ curPage() + 1 }} / {{ pages() }}</span>
+            <button class="nav-btn-sq" type="button" (click)="go(1)" [disabled]="curPage() >= pages() - 1" aria-label="Next projects">&rarr;</button>
+          </div>
+        }
       </section>
 
       <section id="contact">
@@ -190,6 +197,13 @@ export class Home implements OnInit, OnDestroy {
     const all = this.svc.data().projects;
     return f === 'All' || !this.categories().includes(f) ? all : all.filter((p) => p.category === f);
   });
+
+  page = signal(0);
+  readonly perPage = 3;
+  pages = computed(() => Math.max(1, Math.ceil(this.shown().length / this.perPage)));
+  curPage = computed(() => Math.min(this.page(), this.pages() - 1));
+  pageItems = computed(() => this.shown().slice(this.curPage() * this.perPage, (this.curPage() + 1) * this.perPage));
+  go(d: number) { this.page.set(Math.max(0, Math.min(this.pages() - 1, this.curPage() + d))); }
 
   open = signal<Project | null>(null);
   imgIdx = signal(0);
