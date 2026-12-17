@@ -29,35 +29,30 @@ const MAX_SPEED = 560;
       <div class="dog" #dog>
         <div class="dog-flip" #flip>
           <svg viewBox="0 -10 150 110" aria-hidden="true">
-            <ellipse cx="62" cy="91" rx="44" ry="4" fill="rgba(15,23,42,.14)" />
-            <!-- far legs -->
-            <g class="lfB"><rect x="39.5" y="64" width="9" height="24" rx="4.5" fill="#d98428" /><ellipse cx="44" cy="87" rx="6" ry="3.4" fill="#f4ece0" /></g>
-            <g class="lfF"><rect x="79.5" y="64" width="9" height="24" rx="4.5" fill="#d98428" /><ellipse cx="84" cy="87" rx="6" ry="3.4" fill="#f4ece0" /></g>
-            <!-- tail -->
-            <g class="tail"><ellipse cx="20" cy="49" rx="10" ry="7.5" fill="#f0a04b" /><ellipse cx="14" cy="49" rx="5" ry="5" fill="#fff" /></g>
-            <!-- body -->
-            <ellipse cx="60" cy="56" rx="37" ry="19" fill="#f0a04b" />
-            <ellipse cx="62" cy="68" rx="28" ry="8" fill="#fff" />
-            <ellipse cx="92" cy="58" rx="10" ry="13" fill="#fff" />
-            <path d="M30 48 Q52 38 76 46 Q60 54 32 54 Z" fill="#e08a2c" opacity=".55" />
-            <!-- near legs -->
-            <g class="lnB"><rect x="31.5" y="64" width="9" height="24" rx="4.5" fill="#f0a04b" /><ellipse cx="36" cy="87" rx="6" ry="3.4" fill="#fff" /></g>
-            <g class="lnF"><rect x="71.5" y="64" width="9" height="24" rx="4.5" fill="#f0a04b" /><ellipse cx="76" cy="87" rx="6" ry="3.4" fill="#fff" /></g>
-            <!-- head -->
+            <ellipse cx="62" cy="91" rx="44" ry="4" fill="rgba(15,23,42,.12)" />
+            <g class="lfB"><rect class="o" x="39.5" y="64" width="9" height="24" rx="4.5" fill="#e8943a" /><ellipse class="o" cx="44" cy="87" rx="6.5" ry="3.8" fill="#fff" /></g>
+            <g class="lfF"><rect class="o" x="79.5" y="64" width="9" height="24" rx="4.5" fill="#e8943a" /><ellipse class="o" cx="84" cy="87" rx="6.5" ry="3.8" fill="#fff" /></g>
+            <g class="tail"><ellipse class="o" cx="18" cy="46" rx="14" ry="12" fill="#f7a64c" /><circle cx="14" cy="47" r="8" fill="#fff" /></g>
+            <ellipse class="o" cx="60" cy="56" rx="37" ry="19" fill="#f7a64c" />
+            <path d="M34 62 Q60 80 90 64 Q70 76 34 62 Z" fill="#fff" />
+            <ellipse cx="62" cy="68" rx="24" ry="6" fill="#fff" />
+            <path d="M32 46 Q52 38 74 46" stroke="#e08a2c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5" />
+            <g class="lnB"><rect class="o" x="31.5" y="64" width="9" height="24" rx="4.5" fill="#f7a64c" /><ellipse class="o" cx="36" cy="87" rx="6.5" ry="3.8" fill="#fff" /></g>
+            <g class="lnF"><rect class="o" x="71.5" y="64" width="9" height="24" rx="4.5" fill="#f7a64c" /><ellipse class="o" cx="76" cy="87" rx="6.5" ry="3.8" fill="#fff" /></g>
             <g class="head">
-              <path d="M94 56 Q104 63 114 55" stroke="#2f6bff" stroke-width="5" fill="none" stroke-linecap="round" />
-              <circle cx="104" cy="63" r="3.6" fill="#00c2ff" stroke="#fff" stroke-width="1" />
-              <g class="earA"><path d="M94 24 L87 1 L108 17 Z" fill="#d98428" /><path d="M96 20 L92 7 L103 16 Z" fill="#f6b7a4" /></g>
-              <ellipse cx="106" cy="36" rx="21" ry="18" fill="#f0a04b" />
-              <g class="earB"><path d="M106 20 L112 -4 L126 22 Z" fill="#f0a04b" /><path d="M109 18 L112 3 L120 19 Z" fill="#f6b7a4" /></g>
-              <path d="M104 20 Q107 32 114 40 L109 45 Q99 36 99 22 Z" fill="#fff" />
-              <ellipse cx="121" cy="43" rx="14" ry="10" fill="#fff" />
-              <ellipse cx="108" cy="43" rx="4.5" ry="2.6" fill="#ff9db8" opacity=".55" />
-              <g class="eyeA"><circle cx="110" cy="31" r="5.4" fill="#fff" stroke="#1a1a2e" stroke-width="1" /><circle class="pupA" cx="110" cy="31" r="3.4" fill="#1a1a2e" /><circle class="glintA" cx="111.2" cy="29.6" r="1.2" fill="#fff" /></g>
-              <g class="eyeB"><circle cx="124" cy="31" r="4.8" fill="#fff" stroke="#1a1a2e" stroke-width="1" /><circle class="pupB" cx="124" cy="31" r="3.1" fill="#1a1a2e" /><circle class="glintB" cx="125" cy="29.8" r="1.1" fill="#fff" /></g>
-              <ellipse cx="133" cy="38" rx="4.4" ry="3.3" fill="#1a1a2e" /><ellipse cx="131.8" cy="36.8" rx="1.3" ry=".8" fill="#fff" opacity=".7" />
-              <path class="mouthC" d="M120 47 Q127 53 134 46" stroke="#1a1a2e" stroke-width="1.8" fill="none" stroke-linecap="round" />
-              <g class="mouthO"><path d="M119 46 Q127 62 135 45 Z" fill="#7a1f35" /><g class="tongue"><ellipse cx="127.5" cy="54.5" rx="4.6" ry="5.6" fill="#ff7aa2" /><path d="M127.5 50 V58" stroke="#e85a85" stroke-width="1" /></g></g>
+              <g class="earA"><path class="o" d="M88 28 Q78 4 90 -7 Q106 2 112 22 Z" fill="#f7a64c" /><path d="M92 22 Q88 8 92 0 Q102 6 105 20 Z" fill="#fbc4ae" /></g>
+              <g class="earB"><path class="o" d="M104 20 Q112 -4 125 -11 Q136 0 128 26 Z" fill="#f7a64c" /><path d="M110 18 Q116 2 123 -5 Q128 6 125 20 Z" fill="#fbc4ae" /></g>
+              <ellipse class="o" cx="106" cy="38" rx="26" ry="21" fill="#f7a64c" />
+              <ellipse cx="112" cy="49" rx="19" ry="10.5" fill="#fff" />
+              <path d="M103 19 Q109 25 113 19 Q114 36 119 46 L102 46 Q102 32 103 19 Z" fill="#fff" />
+              <path d="M94 56 Q104 64 116 56" stroke="#2f6bff" stroke-width="5" fill="none" stroke-linecap="round" />
+              <circle cx="104" cy="63" r="3.8" fill="#00c2ff" stroke="#fff" stroke-width="1.2" />
+              <ellipse cx="100" cy="46" rx="4.5" ry="2.6" fill="#ff9db8" opacity=".6" />
+              <g class="eyeA"><circle cx="109" cy="36" r="5.4" fill="#3b1f1f" /><circle class="pupA" cx="109" cy="36" r="3.9" fill="#150a0c" /><circle class="glintA" cx="110.6" cy="34.3" r="1.7" fill="#fff" /></g>
+              <g class="eyeB"><circle cx="124" cy="36" r="5.2" fill="#3b1f1f" /><circle class="pupB" cx="124" cy="36" r="3.8" fill="#150a0c" /><circle class="glintB" cx="125.5" cy="34.4" r="1.6" fill="#fff" /></g>
+              <ellipse cx="130" cy="43" rx="4.6" ry="3.4" fill="#5a2a2a" /><ellipse cx="129" cy="41.8" rx="1.5" ry=".9" fill="#fff" opacity=".8" />
+              <path class="mouthC" d="M119 49 Q124 54 130 47 M130 47 Q135 53 138 47" stroke="#6b3030" stroke-width="1.8" fill="none" stroke-linecap="round" />
+              <g class="mouthO"><path d="M119 48 Q126 64 136 47 Z" fill="#8a2c44" stroke="#6b3030" stroke-width="1.6" stroke-linejoin="round" /><g class="tongue"><ellipse cx="127.5" cy="56" rx="4.8" ry="5.4" fill="#ff7aa2" /><path d="M127.5 51 V59" stroke="#e85a85" stroke-width="1" /></g></g>
             </g>
           </svg>
         </div>

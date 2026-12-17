@@ -146,12 +146,13 @@ dialog .row{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 .dog-flip{width:100%;height:100%;transform-origin:60px 76px}
 .dog-flip.pop{animation:dogpop .6s ease}
 .dog svg{width:100%;height:100%;overflow:visible}
+.dog .o{stroke:#6b3030;stroke-width:2.4;stroke-linejoin:round}
 .lfB{transform-origin:44px 76px}.lnB{transform-origin:36px 76px}
 .lfF{transform-origin:84px 76px}.lnF{transform-origin:76px 76px}
 .tail{transform-origin:28px 62px}
 .head{transform-origin:92px 62px}
 .earA{transform-origin:100px 30px}.earB{transform-origin:114px 30px}
-.eyeA{transform-origin:110px 41px}.eyeB{transform-origin:124px 41px}
+.eyeA{transform-origin:109px 46px}.eyeB{transform-origin:124px 46px}
 .mouthO{opacity:0}.mouthO,.mouthC{transition:opacity .12s}
 .tongue{transform-origin:127px 59px}
 .bark{position:absolute;left:104px;top:-22px;white-space:nowrap;padding:4px 12px;border-radius:999px;background:var(--text);color:#fff;font-weight:700;font-size:.74rem;opacity:0;transform:scale(.5) rotate(-6deg);transition:.18s;box-shadow:var(--shadow)}
