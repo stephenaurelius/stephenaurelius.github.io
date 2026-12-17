@@ -7,6 +7,7 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
 
 @Component({
   selector: 'app-home',
+  host: { '(click)': 'anchorClick($event)' },
   imports: [RouterLink, FormsModule, RevealDirective, CountDirective, TiltDirective],
   template: `
     @let p = svc.data().profile;
@@ -216,6 +217,14 @@ export class Home implements OnInit, OnDestroy {
       this.cErr.set('Could not send right now. Please email me directly instead.');
     }
     this.sending.set(false);
+  }
+
+  anchorClick(e: Event) {
+    const a = (e.target as HTMLElement).closest('a');
+    const href = a?.getAttribute('href');
+    if (!href || !href.startsWith('#') || href.startsWith('#/')) return;
+    e.preventDefault();
+    document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' });
   }
 
   hide(e: Event) { (e.target as HTMLElement).style.display = 'none'; }
