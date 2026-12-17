@@ -136,3 +136,34 @@ dialog .row{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 .strip img.on,.strip img:hover{opacity:1;border-color:var(--a)}
 @keyframes fadein{from{opacity:0}}
 @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+
+/* ---- Drive mode ---- */
+.game-root{position:fixed;inset:0;pointer-events:none;z-index:150}
+.game-root.off{display:none}
+.fx{position:absolute;inset:0;width:100%;height:100%}
+.car{position:absolute;left:0;top:0;width:140px;height:84px;will-change:transform}
+.car-flip{width:100%;height:100%;filter:drop-shadow(0 0 14px rgba(0,229,255,.35));transition:filter .3s}
+.car-flip.pop{animation:carpop .6s ease}
+.car svg{width:100%;height:100%;overflow:visible}
+.wheel{transform-box:fill-box;transform-origin:center}
+.honk{position:absolute;left:50%;top:-30px;transform:translateX(-50%) scale(.6);opacity:0;white-space:nowrap;padding:3px 10px;border-radius:999px;background:var(--c);color:#04040a;font-weight:700;font-size:.72rem;transition:.2s}
+.honk.on{opacity:1;transform:translateX(-50%) scale(1)}
+.gate-col{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:151;display:flex;flex-direction:column;gap:14px}
+.gate{--p:0;position:relative;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;color:var(--text);font-size:1.1rem;
+  background:conic-gradient(var(--a) calc(var(--p)*1turn),rgba(255,255,255,.14) 0);transition:transform .25s,box-shadow .25s}
+.gate::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0a0c1c}
+.gate .ic{position:relative;z-index:1;display:grid;place-items:center;height:100%}
+.gate .lbl{position:absolute;left:58px;top:50%;transform:translateY(-50%);z-index:2;padding:4px 10px;border-radius:8px;background:#0a0c1c;border:1px solid var(--line);font-size:.72rem;color:var(--a);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+.gate:hover,.gate.near{transform:scale(1.18);box-shadow:0 0 22px rgba(0,229,255,.5)}
+.gate:hover .lbl,.gate.near .lbl,.gate.active .lbl{opacity:1}
+.gate.active{box-shadow:0 0 18px rgba(139,92,246,.7);background:conic-gradient(var(--b) 1turn,var(--b) 0)}
+.hud{position:fixed;left:10px;bottom:12px;z-index:151;display:flex;align-items:center;gap:12px}
+.drive-toggle{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(10,12,28,.85);color:var(--muted);cursor:pointer;font-size:.78rem;backdrop-filter:blur(8px);transition:.25s}
+.drive-toggle.on{color:var(--a);border-color:var(--a);box-shadow:0 0 16px rgba(0,229,255,.25)}
+.hint{font-size:.72rem;color:var(--muted);max-width:420px;transition:opacity 1.5s 6s}
+.hint.fade{opacity:0}
+.toast{position:fixed;top:84px;left:50%;transform:translate(-50%,-10px);z-index:152;padding:8px 18px;border-radius:999px;background:rgba(10,12,28,.92);border:1px solid var(--a);color:var(--a);opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.car-hover{outline:2px solid var(--a);outline-offset:3px;box-shadow:0 0 32px rgba(0,229,255,.45)!important}
+@keyframes carpop{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(1)}}
+@media(max-width:819px){.game-root,.gate-col,.hud{display:none}}

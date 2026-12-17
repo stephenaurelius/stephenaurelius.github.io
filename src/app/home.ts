@@ -3,12 +3,14 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PortfolioService } from './portfolio.service';
 import { Project } from './models';
+import { Game } from './game';
+import { scrollToEl } from './scroll';
 import { CountDirective, RevealDirective, TiltDirective } from './effects';
 
 @Component({
   selector: 'app-home',
   host: { '(click)': 'anchorClick($event)' },
-  imports: [RouterLink, FormsModule, RevealDirective, CountDirective, TiltDirective],
+  imports: [RouterLink, FormsModule, Game, RevealDirective, CountDirective, TiltDirective],
   template: `
     @let p = svc.data().profile;
     <header class="nav">
@@ -118,6 +120,8 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
       </section>
     </main>
 
+    <app-game />
+
     @if (open(); as pr) {
       <div class="modal-bg" (click)="open.set(null)">
         <div class="modal" (click)="$event.stopPropagation()">
@@ -219,26 +223,13 @@ export class Home implements OnInit, OnDestroy {
     this.sending.set(false);
   }
 
-  private scrollTo(el: HTMLElement) {
-    const target = () => el.getBoundingClientRect().top + window.scrollY - 64;
-    const start = window.scrollY, t0 = performance.now(), dur = 700;
-    const frame = (now: number) => {
-      const k = Math.min(1, (now - t0) / dur);
-      const e = 1 - Math.pow(1 - k, 3);
-      window.scrollTo({ top: start + (target() - start) * e, behavior: 'instant' });
-      if (k < 1) requestAnimationFrame(frame);
-      else setTimeout(() => { if (Math.abs(target() - window.scrollY) > 4) window.scrollTo({ top: target(), behavior: 'instant' }); }, 500);
-    };
-    requestAnimationFrame(frame);
-  }
-
   anchorClick(e: Event) {
     const a = (e.target as HTMLElement).closest('a');
     const href = a?.getAttribute('href');
     if (!href || !href.startsWith('#') || href.startsWith('#/')) return;
     e.preventDefault();
     const el = document.getElementById(href.slice(1));
-    if (el) this.scrollTo(el);
+    if (el) scrollToEl(el);
   }
 
   hide(e: Event) { (e.target as HTMLElement).style.display = 'none'; }
