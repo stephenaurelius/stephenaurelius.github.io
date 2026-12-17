@@ -19,6 +19,10 @@ type Tab = 'profile' | 'stats' | 'skills' | 'experience' | 'projects' | 'emails'
         @if (svc.isOwner()) { <button class="btn small" (click)="svc.logout()">Log out</button> } @else { <span></span> }
       </div>
 
+      @if (svc.idleWarning() !== null) {
+        <div class="panel" style="border-color:#f59e0b"><p>Inactive — signing out in {{ svc.idleWarning() }}s. Unsaved changes will be lost.</p><button class="btn primary" (click)="svc.stayIn()">Stay signed in</button></div>
+      }
+
       @if (!svc.configured) {
         <div class="panel">
           <h4>Firebase is not connected yet</h4>

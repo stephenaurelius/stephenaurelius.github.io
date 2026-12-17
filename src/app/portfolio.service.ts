@@ -4,7 +4,7 @@ import {
   addDoc, collection, deleteDoc, doc, getFirestore, onSnapshot, orderBy, query, serverTimestamp, writeBatch,
 } from 'firebase/firestore';
 import {
-  GoogleAuthProvider, User, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut,
+  GoogleAuthProvider, User, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, setPersistence, browserSessionPersistence,
 } from 'firebase/auth';
 import { OWNER_EMAILS, firebaseConfig, firebaseConfigured } from './firebase.config';
 import { DEFAULT_DATA } from './default-data';
@@ -13,6 +13,11 @@ import { Message, Portfolio, Project } from './models';
 const app = firebaseConfigured ? initializeApp(firebaseConfig) : null;
 const db = app ? getFirestore(app) : null;
 const auth = app ? getAuth(app) : null;
+
+const IDLE_MS = 15 * 60 * 1000;      // auto sign-out after 15 min without activity
+const WARN_MS = 60 * 1000;           // warn during the last minute
+const MAX_SESSION_MS = 8 * 60 * 60 * 1000; // hard cap: re-login after 8 h even if active
+const SESSION_KEY = 'admin-session-start';
 
 type Main = Omit<Portfolio, 'projects'>;
 
@@ -53,6 +58,9 @@ export class PortfolioService {
   readonly user = signal<User | null>(null);
   readonly authReady = signal(!firebaseConfigured);
   readonly messages = signal<Message[]>([]);
+  /** Seconds left before auto sign-out, only set during the final warning minute. */
+  readonly idleWarning = signal<number | null>(null);
+  private lastActive = Date.now();
   readonly isOwner = computed(() => {
     const u = this.user();
     return !!u && OWNER_EMAILS.includes((u.email ?? '').toLowerCase());
@@ -76,7 +84,11 @@ export class PortfolioService {
       } else this.projects.set(null);
       projReady = true; done();
     }, () => { projReady = true; done(); });
+    setPersistence(auth, browserSessionPersistence).catch(() => {});
+    this.watchIdle();
     onAuthStateChanged(auth, (u) => {
+      if (u && !sessionStorage.getItem(SESSION_KEY)) sessionStorage.setItem(SESSION_KEY, String(Date.now()));
+      if (u) this.lastActive = Date.now();
       this.user.set(u);
       this.authReady.set(true);
     });
@@ -94,6 +106,23 @@ export class PortfolioService {
     });
   }
 
+  stayIn() { this.lastActive = Date.now(); this.idleWarning.set(null); }
+
+  private watchIdle() {
+    const touch = () => { if (this.idleWarning() === null) this.lastActive = Date.now(); };
+    for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(ev, touch, { passive: true });
+    const check = () => {
+      if (!this.user()) { this.idleWarning.set(null); return; }
+      const now = Date.now();
+      const start = Number(sessionStorage.getItem(SESSION_KEY) ?? now);
+      const idleLeft = IDLE_MS - (now - this.lastActive);
+      if (idleLeft <= 0 || now - start > MAX_SESSION_MS) { this.logout(); return; }
+      this.idleWarning.set(idleLeft <= WARN_MS ? Math.ceil(idleLeft / 1000) : null);
+    };
+    setInterval(check, 1000);
+    document.addEventListener('visibilitychange', check);
+  }
+
   login(email: string, password: string) {
     return signInWithEmailAndPassword(auth!, email, password);
   }
@@ -101,6 +130,8 @@ export class PortfolioService {
     return signInWithPopup(auth!, new GoogleAuthProvider());
   }
   logout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    this.idleWarning.set(null);
     return signOut(auth!);
   }
 
