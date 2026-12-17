@@ -1,7 +1,7 @@
-import { Portfolio } from './models';
+import { Portfolio, Project } from './models';
 
 // Shown until you save your own data from /admin.
-export const DEFAULT_DATA: Portfolio = {
+export const DEFAULT_DATA: Omit<Portfolio, 'projects'> & { projects: Omit<Project, 'id'>[] } = {
   profile: {
     name: 'Stephen Aurelius',
     roles: ['Software Engineer', 'Backend Developer', 'Integration Specialist', 'Network Automation Engineer'],
@@ -63,17 +63,17 @@ export const DEFAULT_DATA: Portfolio = {
     {
       title: 'Affin Bank Project', role: 'Software Engineer', category: 'Fintech',
       description: 'Enhanced and developed new features for an internet banking web application: online payments, receipts, transfer schedules and more.',
-      tags: ['Java', 'Spring MVC', 'Hibernate', 'SQL', 'JavaScript'], image: '', link: '',
+      tags: ['Java', 'Spring MVC', 'Hibernate', 'SQL', 'JavaScript'], images: [], details: '', link: '',
     },
     {
       title: 'MuleSoft Integrations', role: 'ERP Developer', category: 'Integration',
       description: 'Integrated Salesforce and Dynamics 365 for real-time, cross-unit data flow. Contributed to AX-to-D365 migration and automated AX 2009 batch jobs (-30% manual workload).',
-      tags: ['MuleSoft', 'API Integration', 'Dynamics 365', 'Salesforce', 'Dynamics ERP'], image: '', link: '',
+      tags: ['MuleSoft', 'API Integration', 'Dynamics 365', 'Salesforce', 'Dynamics ERP'], images: [], details: '', link: '',
     },
     {
       title: 'NSO Web Portal', role: 'Software Engineer', category: 'Network',
       description: 'Network automation portal on Cisco NSO and YANG models with Camunda workflow integration. Reduced manual operations by 40%.',
-      tags: ['Angular', 'Angular Material', 'AngularJS', 'Java', 'Network Software'], image: '', link: '',
+      tags: ['Angular', 'Angular Material', 'AngularJS', 'Java', 'Network Software'], images: [], details: '', link: '',
     },
   ],
 };

@@ -1,11 +1,13 @@
-import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, effect, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PortfolioService } from './portfolio.service';
+import { Project } from './models';
 import { CountDirective, RevealDirective, TiltDirective } from './effects';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, RevealDirective, CountDirective, TiltDirective],
+  imports: [RouterLink, FormsModule, RevealDirective, CountDirective, TiltDirective],
   template: `
     @let p = svc.data().profile;
     <header class="nav">
@@ -89,16 +91,16 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
         </div>
         <div class="grid">
           @for (pr of shown(); track pr.title + $index) {
-            <article class="card" appReveal appTilt>
-              <div class="thumb" [style.background-image]="pr.image ? 'url(' + pr.image + ')' : null">
-                @if (!pr.image) { {{ pr.title.slice(0, 2).toUpperCase() }} }
+            <article class="card" appReveal appTilt (click)="open.set(pr)" tabindex="0" (keydown.enter)="open.set(pr)">
+              <div class="thumb" [style.background-image]="pr.images[0] ? 'url(' + pr.images[0] + ')' : null">
+                @if (!pr.images[0]) { {{ pr.title.slice(0, 2).toUpperCase() }} }
               </div>
               <div class="body">
                 <h4>{{ pr.title }}</h4>
                 @if (pr.role) { <div class="role mono">{{ pr.role }}</div> }
                 <p>{{ pr.description }}</p>
                 <div class="chips">@for (t of pr.tags; track $index) { <span class="chip">{{ t }}</span> }</div>
-                @if (pr.link) { <div class="actions"><a class="link" [href]="pr.link" target="_blank" rel="noopener">View project ↗</a></div> }
+                <div class="actions"><span class="link">View details &rarr;</span></div>
               </div>
             </article>
           }
@@ -109,11 +111,57 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
         <h3 class="section-title" appReveal><span class="mono">05.</span> Contact</h3>
         <div class="contact" appReveal>
           <p class="lead">Open to freelance and full-time opportunities. Let's build something great.</p>
-          <a class="btn primary big" [href]="'mailto:' + p.email">Say hello</a>
+          <button class="btn primary big" (click)="sent.set(false); contactOpen.set(true)">Contact me</button>
           <p class="mono muted">{{ p.email }} · {{ p.phone }} · {{ p.location }}</p>
         </div>
       </section>
     </main>
+
+    @if (open(); as pr) {
+      <div class="modal-bg" (click)="open.set(null)">
+        <div class="modal" (click)="$event.stopPropagation()">
+          <button class="close" (click)="open.set(null)" aria-label="Close">&times;</button>
+          <h3>{{ pr.title }}</h3>
+          @if (pr.role) { <div class="role mono">{{ pr.role }}</div> }
+          @if (pr.images.length) {
+            <div class="gallery">
+              <img class="big-img" [src]="pr.images[imgIdx()]" [alt]="pr.title" />
+              @if (pr.images.length > 1) {
+                <button class="nav-btn prev" (click)="step(-1)" aria-label="Previous">&lsaquo;</button>
+                <button class="nav-btn next" (click)="step(1)" aria-label="Next">&rsaquo;</button>
+                <div class="strip">
+                  @for (im of pr.images; track $index) {
+                    <img [src]="im" alt="" [class.on]="$index === imgIdx()" (click)="imgIdx.set($index)" />
+                  }
+                </div>
+              }
+            </div>
+          }
+          <p class="desc">{{ pr.description }}</p>
+          @if (pr.details) { <p class="desc full">{{ pr.details }}</p> }
+          <div class="chips">@for (t of pr.tags; track $index) { <span class="chip">{{ t }}</span> }</div>
+          @if (pr.link) { <a class="btn primary" [href]="pr.link" target="_blank" rel="noopener">Visit project &nearr;</a> }
+        </div>
+      </div>
+    }
+
+    @if (contactOpen()) {
+      <div class="modal-bg" (click)="contactOpen.set(false)">
+        <form class="modal narrow" (click)="$event.stopPropagation()" (ngSubmit)="send()">
+          <button type="button" class="close" (click)="contactOpen.set(false)" aria-label="Close">&times;</button>
+          <h3>Contact me</h3>
+          @if (sent()) {
+            <p class="lead">Thank you! Your message has been sent. I'll get back to you soon.</p>
+          } @else {
+            <label>Name<input name="cn" [(ngModel)]="cName" required maxlength="100" /></label>
+            <label>Email<input name="ce" type="email" [(ngModel)]="cEmail" required maxlength="200" /></label>
+            <label>Message<textarea name="cm" rows="5" [(ngModel)]="cMsg" required maxlength="2000"></textarea></label>
+            @if (cErr()) { <p class="err">{{ cErr() }}</p> }
+            <button class="btn primary" type="submit" [disabled]="sending()">{{ sending() ? 'Sending...' : 'Send message' }}</button>
+          }
+        </form>
+      </div>
+    }
 
     <footer class="mono">
       © {{ year }} {{ p.name }} · <a routerLink="/admin" class="muted">admin</a>
@@ -137,6 +185,38 @@ export class Home implements OnInit, OnDestroy {
     const all = this.svc.data().projects;
     return f === 'All' || !this.categories().includes(f) ? all : all.filter((p) => p.category === f);
   });
+
+  open = signal<Project | null>(null);
+  imgIdx = signal(0);
+  contactOpen = signal(false);
+  sent = signal(false);
+  sending = signal(false);
+  cErr = signal('');
+  cName = '';
+  cEmail = '';
+  cMsg = '';
+
+  constructor() {
+    effect(() => { this.open(); this.imgIdx.set(0); });
+  }
+
+  step(d: number) {
+    const n = this.open()?.images.length ?? 0;
+    if (n) this.imgIdx.set((this.imgIdx() + d + n) % n);
+  }
+
+  async send() {
+    this.cErr.set('');
+    this.sending.set(true);
+    try {
+      await this.svc.sendMessage(this.cName.trim(), this.cEmail.trim(), this.cMsg.trim());
+      this.sent.set(true);
+      this.cName = this.cEmail = this.cMsg = '';
+    } catch {
+      this.cErr.set('Could not send right now. Please email me directly instead.');
+    }
+    this.sending.set(false);
+  }
 
   hide(e: Event) { (e.target as HTMLElement).style.display = 'none'; }
 
