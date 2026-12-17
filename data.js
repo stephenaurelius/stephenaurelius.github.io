@@ -7,11 +7,11 @@ window.PROFILE = {
   email: "stepph09@gmail.com",
   phone: "+62-822-9885-8187",
   location: "Singapore",
-  photo: "photo.png", // optional: put your picture next to index.html with this name
+  photo: "photo.jpg", // optional profile picture next to index.html
   links: {
     linkedin: "https://www.linkedin.com/in/stephenaurelius/",
     github: "https://github.com/stephenaurelius",
-    upwork: "https://www.upwork.com/freelancers/YOUR-PROFILE", // TODO: replace
+    upwork: "https://www.upwork.com/freelancers/~01f81cc8251850cd48",
   },
   stats: [
     { value: 5, suffix: "+", label: "Years experience" },
