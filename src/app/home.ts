@@ -15,7 +15,8 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
     @let p = svc.data().profile;
     <header class="nav">
       <a href="#home" class="logo">{{ initials() }}<span>.</span></a>
-      <nav>
+      <button class="burger" type="button" (click)="menu.set(!menu())" [class.on]="menu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav [class.open]="menu()" (click)="menu.set(false)">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
         <a href="#projects">Projects</a><a href="#contact">Contact</a><a routerLink="/admin" class="admin-link" title="Admin">&#9881; Admin</a>
       </nav>
@@ -196,6 +197,7 @@ export class Home implements OnInit, OnDestroy {
     return f === 'All' || !this.categories().includes(f) ? all : all.filter((p) => p.category === f);
   });
 
+  menu = signal(false);
   page = signal(0);
   readonly perPage = 3;
   pages = computed(() => Math.max(1, Math.ceil(this.shown().length / this.perPage)));

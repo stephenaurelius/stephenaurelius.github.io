@@ -55,13 +55,13 @@ h2{font-size:clamp(1.2rem,3vw,1.9rem);font-weight:500;margin:14px 0;color:var(--
 .section-title .mono{color:var(--a);font-size:1rem}
 .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:20px}
 .stat{padding:30px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-align:center;transition:.3s;box-shadow:var(--shadow)}
 .stat:hover{transform:translateY(-6px);border-color:var(--a)}
 .stat b{display:block;font-size:2.8rem;background:linear-gradient(120deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--muted);font-size:.9rem}
 
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
 .skill-card{padding:24px;border-radius:20px;background:var(--panel);border:1px solid var(--line);transition:.3s;box-shadow:var(--shadow)}
 .skill-card:hover{border-color:var(--a);box-shadow:0 18px 40px -16px rgba(47,107,255,.35)}
 .skill-card h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--a);margin-bottom:14px}
@@ -83,7 +83,7 @@ h2{font-size:clamp(1.2rem,3vw,1.9rem);font-weight:500;margin:14px 0;color:var(--
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .filters button{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem;transition:.25s}
 .filters button.on,.filters button:hover{color:#fff;background:var(--a);border-color:var(--a)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:24px}
 .card{position:relative;border-radius:22px;background:#fff;border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s,box-shadow .3s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:.3s;
   background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(47,107,255,.12),transparent 60%)}
@@ -183,3 +183,28 @@ dialog .row{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 @media(max-width:1180px){.side-arrow.prev{left:-10px}.side-arrow.next{right:-10px}}
 nav a.admin-link{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff;color:var(--a)}
 nav a.admin-link:hover{border-color:var(--a)}
+
+.burger{display:none}
+@media(max-width:800px){
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .burger span{display:block;height:2px;background:var(--text);border-radius:2px;transition:.25s}
+  .burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.on span:nth-child(2){opacity:0}
+  .burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav nav{position:absolute;top:100%;left:4vw;right:4vw;display:none;flex-direction:column;gap:4px;padding:12px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .nav nav.open{display:flex}
+  .nav nav a{margin:0;padding:12px 14px;font-size:1rem;border-radius:10px}
+  .nav nav a::after{display:none}
+  .nav nav a:hover{background:#f3f6fd}
+  nav a.admin-link{text-align:center;margin-top:6px}
+  h1,.hero h1{font-size:clamp(2rem,9vw,3rem)}
+  .hero{padding-top:100px;min-height:auto;gap:24px}
+  .modal{padding:22px 18px}
+  .side-arrow{width:40px;height:40px;font-size:1.6rem}
+  .side-arrow.prev{left:-6px}.side-arrow.next{right:-6px}
+  .contact{padding:36px 16px}
+  .toolbar,.filters{justify-content:flex-start}
+  .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .filters button{white-space:nowrap}
+}
+html,body{overflow-x:hidden}@media(max-width:800px){.carousel{padding-bottom:70px}.side-arrow{top:auto;bottom:0;transform:none}.side-arrow.prev{left:calc(50% - 90px)}.side-arrow.next{right:calc(50% - 90px)}.pager{margin-top:-42px;position:relative;padding-bottom:20px}.filters{scrollbar-width:none}.filters::-webkit-scrollbar{display:none}}
