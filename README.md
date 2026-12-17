@@ -1,5 +1,7 @@
 # Portfolio (Angular + Firebase)
 
+<p align="center"><img src="docs/preview.png" alt="Portfolio preview" width="100%"></p>
+
 Live: https://stephenaurelius.github.io/ · Backoffice: https://stephenaurelius.github.io/#/admin
 
 ## One-time Firebase setup (free Spark plan)
