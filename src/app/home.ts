@@ -17,7 +17,7 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
       <a href="#home" class="logo">{{ initials() }}<span>.</span></a>
       <nav>
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
-        <a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a href="#projects">Projects</a><a href="#contact">Contact</a><a routerLink="/admin" class="admin-link" title="Admin">&#9881; Admin</a>
       </nav>
     </header>
 

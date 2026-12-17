@@ -181,3 +181,5 @@ dialog .row{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 .side-arrow:disabled{opacity:.3;cursor:default}
 .pager{text-align:center;margin-top:24px;color:var(--muted)}
 @media(max-width:1180px){.side-arrow.prev{left:-10px}.side-arrow.next{right:-10px}}
+nav a.admin-link{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff;color:var(--a)}
+nav a.admin-link:hover{border-color:var(--a)}
