@@ -1,5 +1,39 @@
 import { Portfolio, Project } from './models';
 
+const GH = 'https://github.com/stephenaurelius';
+
+// Public GitHub projects. Images are illustrative previews; replace them with real screenshots from /admin.
+export const GITHUB_PROJECTS: Omit<Project, 'id'>[] = [
+  {
+    title: 'MiniPocket', role: 'Mobile Developer · Personal project', category: 'Mobile',
+    description: 'A clean, offline money manager for Android built with Flutter: transactions, accounts, budgets, charts and Excel export.',
+    details: 'Income, expense and transfer transactions with categories and subcategories, notes and dates.\nBank notification detection (BCA money in/out) added after review or automatically.\nAccounts (cash, bank, card, e-wallet, savings, investment) with multi-currency support and editable exchange rates.\nMonthly navigation, search, filters, budgets per category and recurring transactions.\nPie, bar and line charts with monthly summaries.\nExport to Excel with native charts, backup/restore, import from Money Manager (Realbyte) backups, and Google sign-in with automatic Drive backup.\nEnglish and Indonesian, light/dark theme, optional PIN and biometric lock.',
+    tags: ['Flutter', 'Dart', 'SQLite', 'Riverpod', 'fl_chart', 'Android'],
+    images: ['projects/minipocket.jpg'], link: `${GH}/MiniPocket`,
+  },
+  {
+    title: "Let's Split", role: 'Mobile Developer · Personal project', category: 'Mobile',
+    description: 'A minimalist Android app for splitting a bill: scan the receipt, tag who had what, and share each person\'s total.',
+    details: 'On-device receipt OCR (Google ML Kit), no account or API key, works offline.\nIgnores store info and reads only the itemized section; tax, service charge and discounts are detected automatically and split proportionally.\nQuantity support, shared items, saved people and contacts, bank accounts shown as "Transfer to".\nManual entry and editing, WhatsApp-friendly summary sharing and bill history.\nDownload the APK from the GitHub releases page.',
+    tags: ['Kotlin', 'Android', 'ML Kit OCR', 'Offline-first'],
+    images: ['projects/letssplit.jpg'], link: `${GH}/LetsSplit`,
+  },
+  {
+    title: 'Auto Dynamic Lyric', role: 'Mobile Developer · Personal project', category: 'Mobile',
+    description: 'Shows time-synced lyrics on the Android Auto screen, like Apple\'s dynamic lyrics, for whatever music app is playing.',
+    details: 'A companion app: it watches the playing track (Spotify, YouTube Music and others), fetches synced lyrics from LRCLIB (no API key), and exposes its own Android Auto media session.\nThe title is the current lyric line, the artist is the next line and the album is the previous line.\nPlay/pause/skip/seek from the car are forwarded to the real player. Lyrics are cached locally.',
+    tags: ['Kotlin', 'Android Auto', 'MediaSession', 'LRCLIB'],
+    images: ['projects/autodynamiclyric.jpg'], link: `${GH}/AutoDynamicLyric`,
+  },
+  {
+    title: 'This Portfolio', role: 'Designer & Developer', category: 'Web',
+    description: 'This site: an animated Angular portfolio with a running corgi, and a Firebase-powered owner-only backoffice.',
+    details: 'Angular 20 standalone components and signals, hosted on GitHub Pages and deployed with GitHub Actions.\nFirebase Auth and Firestore power a no-code backoffice for editing projects, skills and experience, with an inbox for contact messages.',
+    tags: ['Angular', 'TypeScript', 'Firebase', 'GitHub Pages'],
+    images: [], link: `${GH}/stephenaurelius.github.io`,
+  },
+];
+
 // Shown until you save your own data from /admin.
 export const DEFAULT_DATA: Omit<Portfolio, 'projects'> & { projects: Omit<Project, 'id'>[] } = {
   profile: {
@@ -60,6 +94,7 @@ export const DEFAULT_DATA: Omit<Portfolio, 'projects'> & { projects: Omit<Projec
   ],
   education: { school: 'President University', degree: 'Bachelor of Science', period: '2016 – 2020', note: 'GPA 3.25' },
   projects: [
+    ...GITHUB_PROJECTS,
     {
       title: 'Affin Bank Project', role: 'Software Engineer', category: 'Fintech',
       description: 'Enhanced and developed new features for an internet banking web application: online payments, receipts, transfer schedules and more.',

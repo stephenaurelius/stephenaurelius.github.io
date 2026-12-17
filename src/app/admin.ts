@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PortfolioService, newId } from './portfolio.service';
 import { Portfolio, Project } from './models';
+import { GITHUB_PROJECTS } from './default-data';
 
 type Tab = 'profile' | 'stats' | 'skills' | 'experience' | 'projects' | 'emails';
 
@@ -160,6 +161,7 @@ type Tab = 'profile' | 'stats' | 'skills' | 'experience' | 'projects' | 'emails'
               </div>
             }
             <button class="btn small" (click)="            draft.projects.unshift({ id: makeId(), title: '', role: '', description: '', details: '', tags: [], category: '', images: [], link: '' })">+ Add project</button>
+            <button class="btn small" (click)="importGithub()">Import GitHub projects</button>
           }
                       @case ('emails') {
                         @for (m of svc.messages(); track m.id) {
@@ -214,6 +216,12 @@ export class Admin {
   }
 
   makeId = newId;
+
+  importGithub() {
+    const have = new Set(this.draft.projects.map((p) => p.link));
+    const add = GITHUB_PROJECTS.filter((g) => !have.has(g.link)).map((g) => ({ ...g, id: newId() }));
+    this.draft.projects.unshift(...add);
+  }
   sizeKb() { return this.draft ? Math.round(JSON.stringify(this.draft).length / 1024) : 0; }
   projKb(p: Project) { return Math.round(JSON.stringify(p).length / 1024); }
   dirty() { return !!this.draft && JSON.stringify(this.draft) !== this.saved; }
