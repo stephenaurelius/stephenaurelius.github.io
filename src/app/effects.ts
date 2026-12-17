@@ -103,13 +103,13 @@ export class ParticlesDirective implements OnInit, OnDestroy {
       if (p.y < 0 || p.y > H) p.vy *= -1;
       const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
       if (d < 140 && d > 0) { p.x += (dx / d) * 1.2; p.y += (dy / d) * 1.2; }
-      ctx.fillStyle = 'rgba(0,229,255,.7)';
+      ctx.fillStyle = 'rgba(47,107,255,.5)';
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, 7); ctx.fill();
     }
     for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
       const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
       if (d < 130) {
-        ctx.strokeStyle = `rgba(139,92,246,${0.35 * (1 - d / 130)})`;
+        ctx.strokeStyle = `rgba(47,107,255,${0.22 * (1 - d / 130)})`;
         ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
       }
     }

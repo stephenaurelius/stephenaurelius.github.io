@@ -26,54 +26,51 @@ const MAX_SPEED = 560;
 
     <div class="game-root" [class.off]="!on()">
       <canvas #fx class="fx"></canvas>
-      <div class="car" #car>
-        <div class="car-flip" #flip>
-          <svg viewBox="0 0 140 84" aria-hidden="true">
-            <defs>
-              <linearGradient id="cbody" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#8b5cf6" /><stop offset="1" stop-color="#3b2a8f" />
-              </linearGradient>
-            </defs>
-            <ellipse cx="72" cy="80" rx="62" ry="4" fill="rgba(0,0,0,.35)" />
-            <!-- corgi -->
-            <ellipse cx="68" cy="48" rx="15" ry="9" fill="#e8943a" />
-            <ellipse cx="72" cy="50" rx="9" ry="6" fill="#fff" />
-            <path d="M54 24 L50 4 L66 15 Z" fill="#e8943a" /><path d="M56 21 L54 10 L62 16 Z" fill="#f6b7a4" />
-            <path d="M90 24 L94 4 L78 15 Z" fill="#e8943a" /><path d="M88 21 L90 10 L82 16 Z" fill="#f6b7a4" />
-            <ellipse cx="72" cy="28" rx="19" ry="16" fill="#e8943a" />
-            <path d="M72 14 Q66 28 70 40 Q80 44 90 36 Q82 30 76 14 Z" fill="#fff" />
-            <ellipse cx="84" cy="34" rx="10" ry="7.5" fill="#fff" />
-            <ellipse cx="91" cy="31.5" rx="3.4" ry="2.6" fill="#1a1a2e" />
-            <path d="M82 38 Q85 47 90 39 Z" fill="#ff6b9a" />
-            <rect x="57" y="18" width="34" height="11" rx="5.5" fill="rgba(0,229,255,.28)" stroke="#00e5ff" stroke-width="1.6" />
-            <circle cx="70" cy="23.5" r="2.6" fill="#1a1a2e" /><circle cx="82" cy="23.5" r="2.6" fill="#1a1a2e" />
-            <circle cx="71" cy="22.6" r=".9" fill="#fff" /><circle cx="83" cy="22.6" r=".9" fill="#fff" />
-            <!-- steering wheel + paws -->
-            <path d="M99 48 L95 36" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round" />
-            <ellipse cx="94" cy="35" rx="6" ry="2.2" fill="none" stroke="#00e5ff" stroke-width="2" transform="rotate(-20 94 35)" />
-            <circle cx="93" cy="36" r="3.4" fill="#fff" />
-            <!-- car -->
-            <path d="M5 60 Q5 49 18 47 L54 45 L100 45 Q120 45 129 51 Q137 55 137 61 L137 65 Q137 69 133 69 L9 69 Q5 69 5 65 Z" fill="url(#cbody)" />
-            <path d="M5 58 L137 58" stroke="#00e5ff" stroke-width="2" opacity=".8" />
-            <path d="M96 46 L104 31 L108 31 L106 46 Z" fill="rgba(0,229,255,.35)" stroke="#00e5ff" stroke-width="1.4" />
-            <circle cx="132" cy="55" r="4.2" fill="#fff6a8" /><path d="M136 55 L150 50 L150 60 Z" fill="rgba(255,246,168,.18)" />
-            <rect x="4" y="52" width="5" height="5" rx="2" fill="#ff3d9a" />
-            <g class="wheel" #w1><circle cx="36" cy="69" r="12" fill="#10122a" stroke="#00e5ff" stroke-width="2" />
-              <path d="M36 59 V79 M26 69 H46 M29 62 L43 76 M43 62 L29 76" stroke="#8b93b8" stroke-width="1.4" /></g>
-            <g class="wheel" #w2><circle cx="110" cy="69" r="12" fill="#10122a" stroke="#00e5ff" stroke-width="2" />
-              <path d="M110 59 V79 M100 69 H120 M103 62 L117 76 M117 62 L103 76" stroke="#8b93b8" stroke-width="1.4" /></g>
+      <div class="dog" #dog>
+        <div class="dog-flip" #flip>
+          <svg viewBox="0 -10 150 110" aria-hidden="true">
+            <ellipse cx="62" cy="91" rx="44" ry="4" fill="rgba(15,23,42,.14)" />
+            <!-- far legs -->
+            <g class="lfB"><rect x="39.5" y="64" width="9" height="24" rx="4.5" fill="#d98428" /><ellipse cx="44" cy="87" rx="6" ry="3.4" fill="#f4ece0" /></g>
+            <g class="lfF"><rect x="79.5" y="64" width="9" height="24" rx="4.5" fill="#d98428" /><ellipse cx="84" cy="87" rx="6" ry="3.4" fill="#f4ece0" /></g>
+            <!-- tail -->
+            <g class="tail"><ellipse cx="20" cy="49" rx="10" ry="7.5" fill="#f0a04b" /><ellipse cx="14" cy="49" rx="5" ry="5" fill="#fff" /></g>
+            <!-- body -->
+            <ellipse cx="60" cy="56" rx="37" ry="19" fill="#f0a04b" />
+            <ellipse cx="62" cy="68" rx="28" ry="8" fill="#fff" />
+            <ellipse cx="92" cy="58" rx="10" ry="13" fill="#fff" />
+            <path d="M30 48 Q52 38 76 46 Q60 54 32 54 Z" fill="#e08a2c" opacity=".55" />
+            <!-- near legs -->
+            <g class="lnB"><rect x="31.5" y="64" width="9" height="24" rx="4.5" fill="#f0a04b" /><ellipse cx="36" cy="87" rx="6" ry="3.4" fill="#fff" /></g>
+            <g class="lnF"><rect x="71.5" y="64" width="9" height="24" rx="4.5" fill="#f0a04b" /><ellipse cx="76" cy="87" rx="6" ry="3.4" fill="#fff" /></g>
+            <!-- head -->
+            <g class="head">
+              <path d="M94 56 Q104 63 114 55" stroke="#2f6bff" stroke-width="5" fill="none" stroke-linecap="round" />
+              <circle cx="104" cy="63" r="3.6" fill="#00c2ff" stroke="#fff" stroke-width="1" />
+              <g class="earA"><path d="M94 24 L87 1 L108 17 Z" fill="#d98428" /><path d="M96 20 L92 7 L103 16 Z" fill="#f6b7a4" /></g>
+              <ellipse cx="106" cy="36" rx="21" ry="18" fill="#f0a04b" />
+              <g class="earB"><path d="M106 20 L112 -4 L126 22 Z" fill="#f0a04b" /><path d="M109 18 L112 3 L120 19 Z" fill="#f6b7a4" /></g>
+              <path d="M104 20 Q107 32 114 40 L109 45 Q99 36 99 22 Z" fill="#fff" />
+              <ellipse cx="121" cy="43" rx="14" ry="10" fill="#fff" />
+              <ellipse cx="108" cy="43" rx="4.5" ry="2.6" fill="#ff9db8" opacity=".55" />
+              <g class="eyeA"><circle cx="110" cy="31" r="5.4" fill="#fff" stroke="#1a1a2e" stroke-width="1" /><circle class="pupA" cx="110" cy="31" r="3.4" fill="#1a1a2e" /><circle class="glintA" cx="111.2" cy="29.6" r="1.2" fill="#fff" /></g>
+              <g class="eyeB"><circle cx="124" cy="31" r="4.8" fill="#fff" stroke="#1a1a2e" stroke-width="1" /><circle class="pupB" cx="124" cy="31" r="3.1" fill="#1a1a2e" /><circle class="glintB" cx="125" cy="29.8" r="1.1" fill="#fff" /></g>
+              <ellipse cx="133" cy="38" rx="4.4" ry="3.3" fill="#1a1a2e" /><ellipse cx="131.8" cy="36.8" rx="1.3" ry=".8" fill="#fff" opacity=".7" />
+              <path class="mouthC" d="M120 47 Q127 53 134 46" stroke="#1a1a2e" stroke-width="1.8" fill="none" stroke-linecap="round" />
+              <g class="mouthO"><path d="M119 46 Q127 62 135 45 Z" fill="#7a1f35" /><g class="tongue"><ellipse cx="127.5" cy="54.5" rx="4.6" ry="5.6" fill="#ff7aa2" /><path d="M127.5 50 V58" stroke="#e85a85" stroke-width="1" /></g></g>
+            </g>
           </svg>
         </div>
-        <span class="honk mono" #honk>BEEP BEEP!</span>
+        <span class="bark mono" #bark>WOOF!</span>
       </div>
     </div>
 
     <div class="toast mono" #toast></div>
 
     <div class="hud">
-      <button class="drive-toggle mono" type="button" (click)="toggle()" [class.on]="on()">{{ on() ? '🐶 Drive: ON' : '🐶 Drive: OFF' }}</button>
+      <button class="drive-toggle mono" type="button" (click)="toggle()" [class.on]="on()">{{ on() ? '🐶 Play: ON' : '🐶 Play: OFF' }}</button>
       @if (on()) {
-        <span class="hint mono" #hint>Mouse or arrow keys to drive &middot; Enter to open &middot; Space to honk &middot; drive into a gate to travel</span>
+        <span class="hint mono">Move your mouse or use arrow keys to run &middot; Enter to open &middot; Space to bark &middot; run into a gate to travel</span>
       }
     </div>
   `,
@@ -83,18 +80,17 @@ export class Game implements AfterViewInit, OnDestroy {
   gates = GATES;
   on = signal(false);
 
-  @ViewChild('car', { static: true }) carRef!: ElementRef<HTMLElement>;
+  @ViewChild('dog', { static: true }) dogRef!: ElementRef<HTMLElement>;
   @ViewChild('flip', { static: true }) flipRef!: ElementRef<HTMLElement>;
   @ViewChild('fx', { static: true }) fxRef!: ElementRef<HTMLCanvasElement>;
-  @ViewChild('w1', { static: true }) w1!: ElementRef<SVGGElement>;
-  @ViewChild('w2', { static: true }) w2!: ElementRef<SVGGElement>;
-  @ViewChild('honk', { static: true }) honkRef!: ElementRef<HTMLElement>;
+  @ViewChild('bark', { static: true }) barkRef!: ElementRef<HTMLElement>;
   @ViewChild('toast', { static: true }) toastRef!: ElementRef<HTMLElement>;
   @ViewChild('gateCol', { static: true }) gateColRef!: ElementRef<HTMLElement>;
 
+  private p!: Record<string, HTMLElement>;
   private raf = 0;
   private x = 0; private y = 0; private vx = 0; private vy = 0;
-  private face = 1; private wheel = 0;
+  private face = 1; private phase = 0; private tailPhase = 0;
   private mouse: { x: number; y: number } | null = null;
   private mode: 'mouse' | 'keys' = 'mouse';
   private keys = new Set<string>();
@@ -104,11 +100,16 @@ export class Game implements AfterViewInit, OnDestroy {
   private dwell = 0; private dwellId = '';
   private hover: HTMLElement | null = null;
   private last = 0;
+  private nextBlink = 0; private blinkUntil = 0; private barkUntil = 0;
   private audio?: AudioContext;
   private toastTimer?: ReturnType<typeof setTimeout>;
   private cleanup: (() => void)[] = [];
 
   ngAfterViewInit() {
+    const root = this.dogRef.nativeElement;
+    const names = ['lfB', 'lfF', 'lnB', 'lnF', 'tail', 'head', 'earA', 'earB', 'eyeA', 'eyeB', 'pupA', 'pupB', 'glintA', 'glintB', 'mouthC', 'mouthO', 'tongue'];
+    this.p = Object.fromEntries(names.map((n) => [n, root.querySelector<HTMLElement>('.' + n)!]));
+
     const wide = matchMedia('(pointer: fine)').matches && innerWidth >= 820;
     this.on.set(wide && localStorage.getItem('drive') !== 'off');
     this.x = innerWidth * 0.5;
@@ -186,29 +187,38 @@ export class Game implements AfterViewInit, OnDestroy {
       this.keys.add(k);
       this.mode = 'keys';
       if (k.startsWith('arrow')) e.preventDefault();
-    } else if ((k === ' ' || k === 'h') && (bodyFocus || k === 'h')) {
+    } else if ((k === ' ' && bodyFocus) || k === 'b') {
       e.preventDefault();
-      this.honk();
+      if (!e.repeat) this.woof();
     } else if (k === 'enter' && bodyFocus && this.hover) {
       e.preventDefault();
       this.hover.click();
     }
   }
 
-  private honk() {
-    const h = this.honkRef.nativeElement;
-    h.classList.add('on');
-    setTimeout(() => h.classList.remove('on'), 600);
+  private woof() {
+    this.barkUntil = performance.now() + 700;
+    const b = this.barkRef.nativeElement;
+    b.classList.remove('on');
+    void b.offsetWidth;
+    b.classList.add('on');
+    setTimeout(() => b.classList.remove('on'), 650);
     try {
       this.audio ??= new AudioContext();
       const ctx = this.audio;
-      [392, 330].forEach((f, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'square'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.04, ctx.currentTime + i * 0.2);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.2 + 0.18);
-        o.connect(g).connect(ctx.destination);
-        o.start(ctx.currentTime + i * 0.2); o.stop(ctx.currentTime + i * 0.2 + 0.2);
+      [0, 0.24].forEach((d) => {
+        const t0 = ctx.currentTime + d;
+        const o = ctx.createOscillator(), o2 = ctx.createOscillator();
+        const f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = 'sawtooth'; o2.type = 'square';
+        o.frequency.setValueAtTime(640, t0); o.frequency.exponentialRampToValueAtTime(210, t0 + 0.14);
+        o2.frequency.setValueAtTime(330, t0); o2.frequency.exponentialRampToValueAtTime(120, t0 + 0.14);
+        f.type = 'bandpass'; f.frequency.setValueAtTime(1100, t0); f.frequency.exponentialRampToValueAtTime(500, t0 + 0.14); f.Q.value = 1.2;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.28, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.17);
+        o.connect(f); o2.connect(f); f.connect(g).connect(ctx.destination);
+        o.start(t0); o2.start(t0); o.stop(t0 + 0.2); o2.stop(t0 + 0.2);
       });
     } catch { /* audio unavailable */ }
   }
@@ -219,11 +229,11 @@ export class Game implements AfterViewInit, OnDestroy {
     this.last = now;
     this.updateGates(dt);
     if (!this.on()) { this.setHover(null); return; }
-    this.drive(dt, now);
+    this.run(dt);
     this.render(dt, now);
   }
 
-  private drive(dt: number, now: number) {
+  private run(dt: number) {
     if (this.mode === 'keys') {
       const k = this.keys;
       const ax = (k.has('arrowright') || k.has('d') ? 1 : 0) - (k.has('arrowleft') || k.has('a') ? 1 : 0);
@@ -243,32 +253,30 @@ export class Game implements AfterViewInit, OnDestroy {
     }
     const sp = Math.hypot(this.vx, this.vy);
     if (sp > MAX_SPEED) { this.vx *= MAX_SPEED / sp; this.vy *= MAX_SPEED / sp; }
-    this.x = Math.min(innerWidth - 50, Math.max(50, this.x + this.vx * dt));
-    this.y = Math.min(innerHeight - 40, Math.max(50, this.y + this.vy * dt));
-    if (this.x <= 50 || this.x >= innerWidth - 50) this.vx = 0;
-    if (this.y <= 50 || this.y >= innerHeight - 40) this.vy = 0;
+    this.x = Math.min(innerWidth - 60, Math.max(60, this.x + this.vx * dt));
+    this.y = Math.min(innerHeight - 50, Math.max(60, this.y + this.vy * dt));
+    if (this.x <= 60 || this.x >= innerWidth - 60) this.vx = 0;
+    if (this.y <= 60 || this.y >= innerHeight - 50) this.vy = 0;
 
-    // Driving towards the top/bottom edge scrolls the page like a camera following the car.
-    if (this.y > innerHeight - 140 && this.vy > 80) window.scrollTo({ top: scrollY + this.vy * dt * 1.1, behavior: 'instant' });
-    if (this.y < 150 && this.vy < -80) window.scrollTo({ top: scrollY + this.vy * dt * 1.1, behavior: 'instant' });
+    // Running toward the top/bottom edge scrolls the page like a camera following the dog.
+    if (this.y > innerHeight - 150 && this.vy > 80) window.scrollTo({ top: scrollY + this.vy * dt * 1.1, behavior: 'instant' });
+    if (this.y < 160 && this.vy < -80) window.scrollTo({ top: scrollY + this.vy * dt * 1.1, behavior: 'instant' });
 
     if (Math.abs(this.vx) > 25) this.face = Math.sign(this.vx);
-    this.wheel += (Math.hypot(this.vx, this.vy) * dt / 12) * (180 / Math.PI) * this.face;
-    if (sp > 110) {
+    if (sp > 130) {
       this.puffT += dt;
-      if (this.puffT > 0.035) {
+      if (this.puffT > 0.05) {
         this.puffT = 0;
         this.puffs.push({
-          x: this.x - this.face * 66, y: this.y + 12, vx: -this.face * 40 + (Math.random() - 0.5) * 30,
-          vy: -16 + (Math.random() - 0.5) * 24, t: 0, life: 0.55 + Math.random() * 0.25, r: 3 + Math.random() * 3,
+          x: this.x - this.face * 38, y: this.y + 30, vx: -this.face * 30 + (Math.random() - 0.5) * 30,
+          vy: -14 + (Math.random() - 0.5) * 14, t: 0, life: 0.5 + Math.random() * 0.3, r: 3 + Math.random() * 3,
         });
       }
     }
     if (this.mouse || this.mode === 'keys') document.querySelector('.hint')?.classList.add('fade');
 
-    const under = document.elementFromPoint(this.x, this.y - 10)?.closest(CLICKABLE) as HTMLElement | null;
+    const under = document.elementFromPoint(this.x + this.face * 48, this.y - 18)?.closest(CLICKABLE) as HTMLElement | null;
     this.setHover(under);
-    void now;
   }
 
   private setHover(el: HTMLElement | null) {
@@ -279,32 +287,70 @@ export class Game implements AfterViewInit, OnDestroy {
   }
 
   private render(dt: number, now: number) {
-    const sp = Math.hypot(this.vx, this.vy) / MAX_SPEED;
-    const bob = Math.sin(now / 55) * sp * 1.6 + Math.sin(now / 420) * 0.8;
-    const tilt = Math.max(-14, Math.min(14, (this.vy / MAX_SPEED) * 16)) * this.face;
-    this.carRef.nativeElement.style.transform = `translate(${this.x - 70}px, ${this.y - 62 + bob}px)`;
-    this.flipRef.nativeElement.style.transform = `rotate(${tilt}deg) scaleX(${this.face})`;
-    this.w1.nativeElement.style.transform = `rotate(${this.wheel}deg)`;
-    this.w2.nativeElement.style.transform = `rotate(${this.wheel}deg)`;
+    const p = this.p;
+    const spN = Math.min(1, Math.hypot(this.vx, this.vy) / MAX_SPEED);
+    const moving = spN > 0.06;
+    const excited = !!this.hover;
+    const barking = now < this.barkUntil;
+    this.phase += dt * (7 + spN * 13) * (moving ? 1 : 0);
+    this.tailPhase += dt * (excited || barking ? 30 : moving ? 20 : 12);
+
+    const amp = 46 * Math.min(1, spN * 2.4);
+    const sin = Math.sin(this.phase);
+    p['lnF'].style.transform = `rotate(${sin * amp}deg)`;
+    p['lfF'].style.transform = `rotate(${Math.sin(this.phase + 0.6) * amp}deg)`;
+    p['lnB'].style.transform = `rotate(${Math.sin(this.phase + Math.PI) * amp}deg)`;
+    p['lfB'].style.transform = `rotate(${Math.sin(this.phase + Math.PI + 0.6) * amp}deg)`;
+
+    const hop = -Math.abs(Math.sin(this.phase)) * 7 * spN + Math.sin(now / 380) * 0.8;
+    const tilt = Math.max(-14, Math.min(14, (this.vy / MAX_SPEED) * 16)) * this.face - (barking ? 6 : 0);
+    this.dogRef.nativeElement.style.transform = `translate(${this.x - 60}px, ${this.y - 76 + hop}px)`;
+    this.flipRef.nativeElement.style.transform = `rotate(${tilt + Math.sin(this.phase * 2) * 2 * spN}deg) scaleX(${this.face})`;
+
+    const wag = Math.sin(this.tailPhase) * (excited || barking ? 34 : 24) - spN * 12;
+    p['tail'].style.transform = `rotate(${wag}deg)`;
+    p['head'].style.transform = `translateY(${Math.sin(this.phase * 2 + 1) * 1.6 * spN - (barking ? 3 : 0)}px) rotate(${barking ? -9 : -spN * 3}deg)`;
+    const earBack = -spN * 26 + Math.sin(this.phase * 2) * 7 * spN;
+    p['earA'].style.transform = `rotate(${earBack}deg)`;
+    p['earB'].style.transform = `rotate(${earBack * 0.9}deg)`;
+
+    // Face: eyes follow the cursor (or the direction of travel), blink now and then.
+    let lx = 0, ly = 0;
+    const tgt = this.mouse && this.mode === 'mouse' ? this.mouse : null;
+    const dx = tgt ? tgt.x - this.x : this.vx, dy = tgt ? tgt.y - this.y : this.vy;
+    const dl = Math.hypot(dx, dy);
+    if (dl > 8) { lx = (dx / dl) * this.face * 2.1; ly = (dy / dl) * 2.1; }
+    for (const s of ['A', 'B']) {
+      p['pup' + s].style.transform = `translate(${lx}px, ${ly}px)`;
+      p['glint' + s].style.transform = `translate(${lx * 0.6}px, ${ly * 0.6}px)`;
+    }
+    if (now > this.nextBlink) { this.blinkUntil = now + 130; this.nextBlink = now + 1800 + Math.random() * 3200; }
+    const eyeY = barking ? 0.45 : now < this.blinkUntil ? 0.08 : excited ? 1.15 : 1;
+    p['eyeA'].style.transform = `scaleY(${eyeY})`;
+    p['eyeB'].style.transform = `scaleY(${eyeY})`;
+
+    const open = barking || excited || spN > 0.25;
+    p['mouthO'].style.opacity = open ? '1' : '0';
+    p['mouthC'].style.opacity = open ? '0' : '1';
+    p['tongue'].style.transform = `translateY(${Math.sin(this.tailPhase * 0.5) * 1.5}px) scaleY(${0.9 + Math.sin(this.phase * 2) * 0.1 * spN})`;
 
     const c = this.fxRef.nativeElement.getContext('2d')!;
     c.clearRect(0, 0, innerWidth, innerHeight);
     if (!this.puffs.length) return;
-    c.globalCompositeOperation = 'lighter';
-    this.puffs = this.puffs.filter((p) => (p.t += dt) < p.life);
-    for (const p of this.puffs) {
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      const k = p.t / p.life;
-      const r = p.r + k * 12;
-      const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-      const col = k < 0.5 ? '0,229,255' : '139,92,246';
-      g.addColorStop(0, `rgba(${col},${0.55 * (1 - k)})`);
-      g.addColorStop(1, `rgba(${col},0)`);
+    this.puffs = this.puffs.filter((q) => (q.t += dt) < q.life);
+    for (const q of this.puffs) {
+      q.x += q.vx * dt; q.y += q.vy * dt;
+      const k = q.t / q.life;
+      const r = q.r + k * 10;
+      const g = c.createRadialGradient(q.x, q.y, 0, q.x, q.y, r);
+      g.addColorStop(0, `rgba(47,107,255,${0.28 * (1 - k)})`);
+      g.addColorStop(1, 'rgba(47,107,255,0)');
       c.fillStyle = g;
-      c.beginPath(); c.arc(p.x, p.y, r, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(q.x, q.y, r, 0, Math.PI * 2); c.fill();
     }
-    c.globalCompositeOperation = 'source-over';
   }
+
+  private setHoverNoop() { /* placeholder to keep structure simple */ }
 
   private updateGates(dt: number) {
     const btns = Array.from(this.gateColRef.nativeElement.querySelectorAll<HTMLElement>('.gate'));
@@ -314,12 +360,12 @@ export class Game implements AfterViewInit, OnDestroy {
       if (s && s.getBoundingClientRect().top <= innerHeight * 0.4) current = g.id;
     }
     let over: HTMLElement | null = null;
-    const driving = this.on();
+    const playing = this.on();
     for (const b of btns) {
       b.classList.toggle('active', b.dataset['id'] === current);
-      if (!driving) continue;
+      if (!playing) continue;
       const r = b.getBoundingClientRect();
-      if (this.x > r.left - 22 && this.x < r.right + 22 && this.y > r.top - 22 && this.y < r.bottom + 22) over = b;
+      if (this.x > r.left - 30 && this.x < r.right + 30 && this.y > r.top - 30 && this.y < r.bottom + 30) over = b;
     }
     btns.forEach((b) => b.classList.toggle('near', b === over));
     if (!over) {
