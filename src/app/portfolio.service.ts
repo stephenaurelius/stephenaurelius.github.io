@@ -6,7 +6,7 @@ import {
 import {
   GoogleAuthProvider, User, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut,
 } from 'firebase/auth';
-import { OWNER_EMAIL, firebaseConfig, firebaseConfigured } from './firebase.config';
+import { OWNER_EMAILS, firebaseConfig, firebaseConfigured } from './firebase.config';
 import { DEFAULT_DATA } from './default-data';
 import { Message, Portfolio, Project } from './models';
 
@@ -55,7 +55,7 @@ export class PortfolioService {
   readonly messages = signal<Message[]>([]);
   readonly isOwner = computed(() => {
     const u = this.user();
-    return !!u && u.email?.toLowerCase() === OWNER_EMAIL.toLowerCase();
+    return !!u && OWNER_EMAILS.includes((u.email ?? '').toLowerCase());
   });
 
   constructor() {

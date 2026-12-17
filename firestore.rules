@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {
-      return request.auth != null && request.auth.token.email == 'stepph09@gmail.com';
+      return request.auth != null && request.auth.token.email in ['stepph09@gmail.com', 'sstephenaurelius@gmail.com'];
     }
 
     // Everyone can read the portfolio content; only the owner can change it.

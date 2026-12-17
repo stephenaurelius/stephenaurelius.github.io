@@ -10,6 +10,6 @@ export const firebaseConfig = {
 };
 
 // Only this account is treated as the owner in the UI (firestore.rules enforces it on the server).
-export const OWNER_EMAIL = 'stepph09@gmail.com';
+export const OWNER_EMAILS = ['stepph09@gmail.com', 'sstephenaurelius@gmail.com'];
 
 export const firebaseConfigured = !!firebaseConfig.apiKey && !!firebaseConfig.projectId;
