@@ -10,7 +10,7 @@ const GATES = [
   { id: 'projects', label: 'Projects', icon: '🚀' },
   { id: 'contact', label: 'Contact', icon: '✉️' },
 ];
-const CLICKABLE = '.card, .btn, .nav a, .filters button, .socials a, .scroll-hint, .contact button';
+const CLICKABLE = '.card, .btn, .nav a, .filters button, .side-arrow, .socials a, .scroll-hint, .contact button';
 const MAX_SPEED = 560;
 
 @Component({

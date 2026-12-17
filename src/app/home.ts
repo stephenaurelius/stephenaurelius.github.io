@@ -92,6 +92,8 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
             <button [class.on]="c === filter()" (click)="filter.set(c); page.set(0)">{{ c }}</button>
           }
         </div>
+        <div class="carousel">
+          @if (pages() > 1) { <button class="side-arrow prev" type="button" (click)="go(-1)" [disabled]="curPage() === 0" aria-label="Previous projects">&#8249;</button> }
         <div class="grid">
           @for (pr of pageItems(); track pr.title + $index) {
             <article class="card" appReveal appTilt (click)="open.set(pr)" tabindex="0" (keydown.enter)="open.set(pr)">
@@ -108,13 +110,9 @@ import { CountDirective, RevealDirective, TiltDirective } from './effects';
             </article>
           }
         </div>
-        @if (pages() > 1) {
-          <div class="pager">
-            <button class="nav-btn-sq" type="button" (click)="go(-1)" [disabled]="curPage() === 0" aria-label="Previous projects">&larr;</button>
-            <span class="mono">{{ curPage() + 1 }} / {{ pages() }}</span>
-            <button class="nav-btn-sq" type="button" (click)="go(1)" [disabled]="curPage() >= pages() - 1" aria-label="Next projects">&rarr;</button>
-          </div>
-        }
+          @if (pages() > 1) { <button class="side-arrow next" type="button" (click)="go(1)" [disabled]="curPage() >= pages() - 1" aria-label="Next projects">&#8250;</button> }
+        </div>
+        @if (pages() > 1) { <div class="pager mono">{{ curPage() + 1 }} / {{ pages() }}</div> }
       </section>
 
       <section id="contact">
