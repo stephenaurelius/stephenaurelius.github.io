@@ -219,12 +219,26 @@ export class Home implements OnInit, OnDestroy {
     this.sending.set(false);
   }
 
+  private scrollTo(el: HTMLElement) {
+    const target = () => el.getBoundingClientRect().top + window.scrollY - 64;
+    const start = window.scrollY, t0 = performance.now(), dur = 700;
+    const frame = (now: number) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      window.scrollTo({ top: start + (target() - start) * e, behavior: 'instant' });
+      if (k < 1) requestAnimationFrame(frame);
+      else setTimeout(() => { if (Math.abs(target() - window.scrollY) > 4) window.scrollTo({ top: target(), behavior: 'instant' }); }, 500);
+    };
+    requestAnimationFrame(frame);
+  }
+
   anchorClick(e: Event) {
     const a = (e.target as HTMLElement).closest('a');
     const href = a?.getAttribute('href');
     if (!href || !href.startsWith('#') || href.startsWith('#/')) return;
     e.preventDefault();
-    document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById(href.slice(1));
+    if (el) this.scrollTo(el);
   }
 
   hide(e: Event) { (e.target as HTMLElement).style.display = 'none'; }
