@@ -218,6 +218,7 @@ export class Admin {
   makeId = newId;
 
   importGithub() {
+    if (!this.draft) return;
     const have = new Set(this.draft.projects.map((p) => p.link));
     const add = GITHUB_PROJECTS.filter((g) => !have.has(g.link)).map((g) => ({ ...g, id: newId() }));
     this.draft.projects.unshift(...add);
