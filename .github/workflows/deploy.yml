@@ -24,6 +24,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: echo "$KEYS" > src/app/firebase.keys.ts
+        env:
+          KEYS: ${{ secrets.FIREBASE_KEYS_TS }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
